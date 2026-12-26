@@ -1,0 +1,20 @@
+### A live queue, e.g. a clinic counter or a college fee office.
+class: QueueRoom
+table: queue_room
+fields:
+  ### Short public code people type or scan to join (e.g. K7P2QX).
+  code: String
+  name: String
+  ### Secret given only to the staff who created the room.
+  staffKey: String
+  nextNumber: int
+  nowServing: int
+  ### Rolling average of seconds spent per person, used for wait estimates.
+  avgServiceSeconds: double
+  isOpen: bool
+  createdAt: DateTime
+  lastCalledAt: DateTime?
+indexes:
+  queue_room_code_idx:
+    fields: code
+    unique: true

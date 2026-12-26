@@ -1,0 +1,8 @@
+class: WaitingEntry
+fields:
+  ticketId: int
+  number: int
+  ### First name plus initial only, for privacy on public screens.
+  displayName: String
+  position: int
+  estimatedWaitSeconds: int

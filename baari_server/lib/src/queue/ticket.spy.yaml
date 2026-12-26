@@ -1,0 +1,16 @@
+### One person's place in a queue.
+class: Ticket
+table: ticket
+fields:
+  roomId: int
+  number: int
+  name: String
+  ### waiting, called, served, skipped or left
+  status: String
+  ### Lets the holder leave the queue without an account.
+  secret: String
+  joinedAt: DateTime
+  calledAt: DateTime?
+indexes:
+  ticket_room_idx:
+    fields: roomId, status

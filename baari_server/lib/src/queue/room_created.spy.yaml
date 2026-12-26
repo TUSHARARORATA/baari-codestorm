@@ -1,0 +1,4 @@
+class: RoomCreated
+fields:
+  code: String
+  staffKey: String

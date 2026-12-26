@@ -1,0 +1,9 @@
+queue:
+  - createRoom:
+  - getQueue:
+  - join:
+  - leave:
+  - callNext:
+  - skip:
+  - setOpen:
+  - watch:

@@ -1,0 +1,12 @@
+### What every watcher of a room sees. Never contains staff keys or ticket secrets.
+class: QueueSnapshot
+fields:
+  code: String
+  name: String
+  isOpen: bool
+  nowServing: int
+  nowServingName: String?
+  waiting: List<WaitingEntry>
+  avgServiceSeconds: double
+  servedToday: int
+  updatedAt: DateTime
