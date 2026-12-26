@@ -47,13 +47,9 @@ serverpod run flutter_build   # builds the Flutter web app into web/app
 serverpod start               # API :8080, web app :8082
 ```
 
-Deploy: `serverpod cloud launch` (config in `baari_server/scloud.yaml`).
-
-```bash
-# (local run above)
-```
-
 Open http://localhost:8082, start a queue, then open the join link in a second tab or phone.
+
+Deploy: `serverpod cloud launch` from `baari_server` (config in `scloud.yaml`).
 
 ## Tests
 
