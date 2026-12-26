@@ -1,6 +1,6 @@
 # Baari: your turn, live
 
-**Live demo:** _deploying to Serverpod Cloud, link coming_
+**Live demo (Serverpod Cloud):** https://baari-queue.serverpod.space/ (start a queue, then open the join link in a second tab or on your phone)
 
 Baari (Hindi for "your turn") is a free virtual queue for the counters where India still stands in line: a doctor's OPD, a college fee office, a ration shop, a phone repair desk.
 
@@ -45,6 +45,12 @@ Needs Flutter 3.44.4+ and the Serverpod CLI 4.2 (`curl -fsSL https://serverpod.d
 cd baari_server
 serverpod run flutter_build   # builds the Flutter web app into web/app
 serverpod start               # API :8080, web app :8082
+```
+
+Deploy: `serverpod cloud launch` (config in `baari_server/scloud.yaml`).
+
+```bash
+# (local run above)
 ```
 
 Open http://localhost:8082, start a queue, then open the join link in a second tab or phone.
