@@ -3,15 +3,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'client.dart';
 import 'screens/board_screen.dart';
 import 'screens/customer_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/staff_screen.dart';
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await initializeClient();
   runApp(const BaariApp());
 }
 

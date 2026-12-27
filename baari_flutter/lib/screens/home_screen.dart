@@ -1,6 +1,8 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import 'package:url_launcher/url_launcher.dart';
+
 import '../client.dart';
 import '../main.dart';
 import '../widgets/live_queue.dart';
@@ -27,6 +29,32 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => CustomerScreen(code: code),
       ),
     );
+  }
+
+  /// A counter with five people already waiting, to try the app quickly.
+  Future<void> _sample() async {
+    setState(() => _busy = true);
+    try {
+      final created = await client.queue.createRoom('Sample clinic OPD');
+      await LocalStore.saveStaffKey(created.code, created.staffKey);
+      for (final n in const [
+        'Asha Rao',
+        'Imran Khan',
+        'Meera Nair',
+        'Joseph D',
+        'Kavya Shetty',
+      ]) {
+        await client.queue.join(created.code, n);
+      }
+      if (!mounted) return;
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => StaffScreen(code: created.code)),
+      );
+    } catch (e) {
+      if (mounted) showError(context, e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Future<void> _create() async {
@@ -92,7 +120,45 @@ class _HomeScreenState extends State<HomeScreen> {
               'college offices, ration shops and repair desks.',
               style: t.bodyLarge,
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 20),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                border: Border.all(color: saffron, width: 1.5),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Browser-only copy: queues stay in this browser and sync '
+                    'between its tabs, not between devices. The full version '
+                    'uses a Serverpod server and syncs every phone.',
+                    style: t.bodyMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      FilledButton(
+                        key: const Key('sampleGo'),
+                        onPressed: _busy ? null : _sample,
+                        child: const Text('Try a sample queue'),
+                      ),
+                      TextButton(
+                        onPressed: () => launchUrl(
+                          Uri.parse(
+                            'https://github.com/TUSHARARORATA/baari-codestorm',
+                          ),
+                        ),
+                        child: const Text('Code and full version'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(20),
@@ -156,8 +222,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 24),
             Text(
-              'Built with Flutter and Serverpod: every screen updates over a live '
-              'Serverpod stream the moment anyone joins, leaves or is called.',
+              'Built with Flutter and Serverpod for CodeStorm.',
               style: t.bodySmall,
               textAlign: TextAlign.center,
             ),
