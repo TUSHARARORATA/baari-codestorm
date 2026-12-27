@@ -1,6 +1,8 @@
 # Baari: your turn, live
 
-**Live demo (Serverpod Cloud):** https://baari-queue.serverpod.space/ (start a queue, then open the join link in a second tab or on your phone)
+**Try it in the browser:** https://tushararorata.github.io/baari-codestorm/  
+**Demo video:** https://youtu.be/XHr_qMwhR9I  
+_(Baari ran on Serverpod Cloud at baari-queue.serverpod.space until 27 Dec 2026; that project now hosts my follow-up CodeStorm entry, Samjho.)_
 
 Baari (Hindi for "your turn") is a free virtual queue for the counters where India still stands in line: a doctor's OPD, a college fee office, a ration shop, a phone repair desk.
 
